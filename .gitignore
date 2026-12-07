@@ -1,0 +1,8 @@
+﻿node_modules/
+dist/
+.env
+config/config.yaml
+logs/
+*.log
+coverage/
+.DS_Store

@@ -1,0 +1,40 @@
+{
+  "name": "fillroomdisc",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Long-running Discord bot process that keeps bots in configured voice channels 24/7.",
+  "license": "MIT",
+  "author": "ZkIsHere",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ZkIsHere/FillRoomDisc.git"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "start": "node dist/index.js",
+    "dev": "tsx src/index.ts",
+    "check": "tsx src/cli.ts --check-config --config config/config.yaml",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@discordjs/voice": "^0.19.2",
+    "@noble/ciphers": "^1.3.0",
+    "@snazzah/davey": "^0.2.0",
+    "discord.js": "^14.28.1",
+    "dotenv": "^18.0.10",
+    "opusscript": "^0.1.1",
+    "pino": "^10.4.0",
+    "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

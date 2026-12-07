@@ -1,0 +1,40 @@
+﻿# FillRoomDisc example configuration.
+# Copy this file to config/config.yaml and replace placeholder values.
+# All IDs must be quoted strings (Discord snowflakes are 17-20 digit integers).
+# String values support ${ENV_VAR} expansion.
+# A local .env file is loaded automatically at startup; real environment
+# variables take precedence over .env values.
+
+global:
+  # Default voice/state settings inherited by bots unless overridden.
+  is_muted: false
+  is_deaf: false
+  guild_id: "123456789012345678"
+  voice_channel: "234567890123456789"
+
+  # Reconnect/backoff settings (nested object).
+  reconnect:
+    base_delay_ms: 1000
+    max_delay_ms: 60000
+    max_attempts: 0        # 0 = unlimited retries
+    stable_reset_ms: 60000 # reset backoff after a stable connection
+
+  # Keep-alive settings (nested object).
+  keep_alive:
+    enabled: true
+
+  watchdog_interval_ms: 15000
+  log_level: info
+
+bots:
+  # Bot 1: uses only global settings (inherits guild/channel/mute/deaf/reconnect/keep_alive).
+  - name: "lobby-bot"
+    token: "${DISCORD_BOT_1_TOKEN}"
+
+  # Bot 2: overrides selected fields while inheriting the rest from global.
+  - name: "afk-bot"
+    token: "${DISCORD_BOT_2_TOKEN}"
+    guild_id: "123456789012345678"
+    voice_channel: "345678901234567890"
+    is_muted: true
+    is_deaf: true
